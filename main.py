@@ -1,14 +1,16 @@
 import os
 
 LINE = (
-    "Hello world demanded a rider, so I wrote it a 400-line config: "
-    "line 214 bans goodbye, line 389 lists me as its emergency contact."
+    "You said make it configurable, so I did: 400 lines of config later, "
+    "hello world is off by default."
 )
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    assert 1 <= len(LINE) <= 300 and "\n" not in LINE and LINE.strip()
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
 
 
